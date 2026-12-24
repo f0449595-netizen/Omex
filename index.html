@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omex - অ্যাপ ডাউনলোড</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hind Siliguri',sans-serif;background:#f4f6fa;color:#1f2937;line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 16px}
+.header{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+.header .container{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700}
+.logo-text{background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav{display:flex;gap:8px}
+.nav button{background:none;border:none;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit;font-size:15px;color:#4b5563}
+.nav button.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.page{display:none;padding:24px 0 50px}
+.page.active{display:block}
+.hero{text-align:center;padding:30px 0 20px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.highlight{background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#6b7280;margin-bottom:20px}
+.search-box{display:flex;gap:6px;max-width:600px;margin:0 auto 24px;background:#fff;padding:5px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.search-box input{flex:1;border:none;padding:12px 14px;font-size:15px;outline:none;font-family:inherit;border-radius:8px}
+.search-box button{padding:12px 18px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit}
+.section-title{font-size:22px;margin-bottom:20px;text-align:center}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.app-card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.app-card img{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:10px;background:#f3f4f6}
+.app-card-name{font-weight:700;font-size:15px;margin-bottom:4px}
+.app-card-meta{font-size:12px;color:#6b7280;margin-bottom:8px}
+.app-card-badge{padding:3px 10px;background:#eef2ff;color:#6366f1;border-radius:20px;font-size:11px;font-weight:600}
+.no-apps{text-align:center;padding:50px 16px;color:#6b7280}
+.form-card{background:#fff;max-width:600px;margin:0 auto;padding:24px 18px;border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 12px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;font-family:inherit;background:#fafafa}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#6366f1;background:#fff}
+.btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;border:none;cursor:pointer;font-family:inherit;display:inline-block;text-decoration:none;text-align:center}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;width:100%}
+.btn-large{padding:15px;font-size:16px}
+.status{margin-top:14px;padding:12px;border-radius:10px;text-align:center;font-weight:600;display:none}
+.status.success{background:#d1fae5;color:#065f46;display:block}
+.status.error{background:#fee2e2;color:#991b1b;display:block}
+.status.info{background:#dbeafe;color:#1e40af;display:block}
+.detail-card{background:#fff;max-width:600px;margin:0 auto;padding:24px 18px;border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.detail-header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.detail-icon{width:80px;height:80px;border-radius:18px;object-fit:cover;background:#f3f4f6}
+.detail-header h2{font-size:20px}
+.detail-meta{color:#6b7280;font-size:13px}
+.detail-desc{background:#f9fafb;padding:12px;border-radius:10px;margin-bottom:18px;font-size:14px}
+.detail-info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.info-item{text-align:center;padding:10px;background:#f9fafb;border-radius:10px}
+.info-label{display:block;font-size:11px;color:#6b7280}
+.info-value{display:block;font-weight:700;font-size:14px}
+.footer{background:#fff;padding:18px 0;text-align:center;color:#6b7280;border-top:1px solid #e5e7eb;font-size:13px;margin-top:40px}
+.back-btn{background:#f3f4f6;color:#374151;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="logo"><span>📦</span><span class="logo-text">Omex</span></div>
+    <nav class="nav">
+      <button id="navHome" class="active" onclick="showPage('home')">হোম</button>
+      <button id="navUpload" onclick="showPage('upload')">আপলোড</button>
+    </nav>
+  </div>
+</header>
+
+<div id="page-home" class="page active">
+  <div class="container">
+    <div class="hero">
+      <h1>আপনার অ্যাপ <span class="highlight">সহজে</span> শেয়ার করুন</h1>
+      <p>Omex এ অ্যাপ আপলোড করুন, মোবাইল থেকে সহজে ডাউনলোড করুন</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="অ্যাপ সার্চ করুন...">
+      <button onclick="loadApps()">🔍 সার্চ</button>
+    </div>
+    <h2 class="section-title">সব অ্যাপ</h2>
+    <div id="appGrid" class="app-grid"></div>
+    <div id="noApps" class="no-apps" style="display:none;"><p>এখনো কোনো অ্যাপ নেই।</p></div>
+  </div>
+</div>
+
+<div id="page-upload" class="page">
+  <div class="container">
+    <div class="form-card">
+      <h2 style="margin-bottom:6px;">অ্যাপ আপলোড করুন</h2>
+      <p style="color:#6b7280;margin-bottom:20px;font-size:14px;">তথ্য দিন এবং APK ফাইল দিন</p>
+      <form id="uploadForm">
+        <div class="form-group"><label>অ্যাপের নাম *</label><input type="text" id="appName" required placeholder="যেমন: My App"></div>
+        <div class="form-group"><label>ভার্সন *</label><input type="text" id="appVersion" required placeholder="1.0.0"></div>
+        <div class="form-group"><label>ক্যাটাগরি *</label>
+          <select id="appCategory" required>
+            <option value="">নির্বাচন করুন</option>
+            <option value="Game">গেম</option>
+            <option value="Social">সোশ্যাল</option>
+            <option value="Utility">ইউটিলিটি</option>
+            <option value="Education">শিক্ষা</option>
+            <option value="Entertainment">বিনোদন</option>
+            <option value="Other">অন্যান্য</option>
+          </select>
+        </div>
+        <div class="form-group"><label>বিবরণ</label><textarea id="appDescription" rows="3" placeholder="সংক্ষিপ্ত বিবরণ..."></textarea></div>
+        <div class="form-group"><label>অ্যাপ ফাইল (APK) *</label><input type="file" id="appFile" accept=".apk,.ipa,.zip" required></div>
+        <button type="submit" class="btn btn-primary">📤 আপলোড করুন</button>
+        <div id="uploadStatus" class="status"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="page-detail" class="page">
+  <div class="container"><div id="detailContent"></div></div>
+</div>
+
+<footer class="footer"><div class="container">© 2025 Omex - সব অ্যাপ এক জায়গায়</div></footer>
+
+<script>
+// LOCAL STORAGE দিয়ে অ্যাপ সেভ (সার্ভার ছাড়াই!)
+let APPS = JSON.parse(localStorage.getItem('omex_apps') || '[]');
+
+function saveApps() { localStorage.setItem('omex_apps', JSON.stringify(APPS)); }
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('navHome').classList.toggle('active', name === 'home');
+  document.getElementById('navUpload').classList.toggle('active', name === 'upload');
+  if (name === 'home') loadApps();
+}
+
+function loadApps() {
+  const grid = document.getElementById('appGrid');
+  const noApps = document.getElementById('noApps');
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  let apps = APPS;
+  if (q) apps = apps.filter(a => a.name.toLowerCase().includes(q) || a.category.toLowerCase().includes(q));
+  grid.innerHTML = '';
+  if (!apps.length) { noApps.style.display = 'block'; return; }
+  noApps.style.display = 'none';
+  apps.forEach(app => {
+    const card = document.createElement('div');
+    card.className = 'app-card';
+    card.onclick = () => showDetail(app.id);
+    card.innerHTML = `
+      <img src="${app.icon || 'https://via.placeholder.com/120'}">
+      <div class="app-card-name">${esc(app.name)}</div>
+      <div class="app-card-meta">v${esc(app.version)} • ${(app.file_size/1024/1024).toFixed(1)} MB</div>
+      <span class="app-card-badge">${esc(app.category)}</span>`;
+    grid.appendChild(card);
+  });
+}
+
+function showDetail(id) {
+  showPage('detail');
+  const box = document.getElementById('detailContent');
+  const app = APPS.find(a => a.id == id);
+  if (!app) { box.innerHTML = '<p>পাওয়া যায়নি</p>'; return; }
+  const sizeMB = (app.file_size / 1024 / 1024).toFixed(2);
+  box.innerHTML = `
+    <div class="detail-card">
+      <button class="back-btn" onclick="showPage('home')">← পেছনে</button>
+      <div class="detail-header">
+        <img src="${app.icon || 'https://via.placeholder.com/120'}" class="detail-icon">
+        <div>
+          <h2>${esc(app.name)}</h2>
+          <p class="detail-meta">${esc(app.category)} • v${esc(app.version)}</p>
+        </div>
+      </div>
+      <div class="detail-desc">${esc(app.description || 'বিবরণ নেই')}</div>
+      <div class="detail-info">
+        <div class="info-item"><span class="info-label">সাইজ</span><span class="info-value">${sizeMB} MB</span></div>
+        <div class="info-item"><span class="info-label">ডাউনলোড</span><span class="info-value">${app.downloads || 0}</span></div>
+        <div class="info-item"><span class="info-label">তারিখ</span><span class="info-value">${new Date(app.uploaded_at).toLocaleDateString('bn-BD')}</span></div>
+      </div>
+      <button class="btn btn-primary btn-large" onclick="downloadApp(${id})">⬇️ ডাউনলোড করুন (${sizeMB} MB)</button>
+    </div>`;
+}
+
+function downloadApp(id) {
+  const app = APPS.find(a => a.id == id);
+  if (!app || !app.file_data) { alert('ফাইল পাওয়া যায়নি'); return; }
+  const a = document.createElement('a');
+  a.href = app.file_data;
+  a.download = app.original_name;
+  a.click();
+  app.downloads = (app.downloads || 0) + 1;
+  saveApps();
+}
+
+document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const file = document.getElementById('appFile').files[0];
+  if (!file) { showStatus('ফাইল দিন', 'error'); return; }
+  if (file.size > 50 * 1024 * 1024) { showStatus('ফাইল ৫০MB এর বেশি হতে পারবে না', 'error'); return; }
+  showStatus('প্রসেস হচ্ছে...', 'info');
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const newApp = {
+      id: Date.now(),
+      name: document.getElementById('appName').value,
+      version: document.getElementById('appVersion').value,
+      category: document.getElementById('appCategory').value,
+      description: document.getElementById('appDescription').value,
+      file_size: file.size,
+      original_name: file.name,
+      file_data: ev.target.result,
+      icon: 'https://via.placeholder.com/120',
+      downloads: 0,
+      uploaded_at: new Date().toISOString()
+    };
+    APPS.push(newApp);
+    saveApps();
+    showStatus('✅ সফল! অ্যাপ লিস্টে যাচ্ছে...', 'success');
+    document.getElementById('uploadForm').reset();
+    setTimeout(() => showPage('home'), 1500);
+  };
+  reader.onerror = () => showStatus('❌ ফাইল পড়া যায়নি', 'error');
+  reader.readAsDataURL(file);
+});
+
+function showStatus(msg, type) {
+  const s = document.getElementById('uploadStatus');
+  s.textContent = msg;
+  s.className = 'status ' + type;
+}
+
+function esc(s) {
+  if (!s) return '';
+  return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+document.getElementById('searchInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') loadApps();
+});
+
+window.addEventListener('load', loadApps);
+</script>
+</body>
+</html>
